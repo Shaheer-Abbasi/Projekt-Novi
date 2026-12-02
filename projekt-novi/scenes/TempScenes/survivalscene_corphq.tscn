@@ -21,12 +21,12 @@
 [ext_resource type="AudioStream" uid="uid://chop5426xds7l" path="res://assets/Music/dodge_sfx.wav" id="20_yr4vm"]
 [ext_resource type="Script" uid="uid://ce7l08pu0qrwg" path="res://scripts/StoryScripts/round_intro.gd" id="21_jf1ie"]
 [ext_resource type="Texture2D" uid="uid://bdmt620lu8iwo" path="res://art/Talia_1.png" id="22_cy3vy"]
+[ext_resource type="PackedScene" uid="uid://chrq4wersv0vs" path="res://scenes/TempScenes/pause_menu.tscn" id="23_1elyu"]
 [ext_resource type="Texture2D" uid="uid://c7yrcobvc1sy8" path="res://art/Talia_2.png" id="23_6hdf8"]
 
 [sub_resource type="Resource" id="Resource_3ob4o"]
 script = ExtResource("10_8ehqc")
 basic_damage = 10.0
-fire_cooldown = 5.0
 ability_1_script = ExtResource("6_mk6ip")
 ability_2_script = ExtResource("7_3aono")
 ability_3_script = ExtResource("8_0q48h")
@@ -159,3 +159,5 @@ sound = ExtResource("20_yr4vm")
 script = ExtResource("21_jf1ie")
 banner = ExtResource("22_cy3vy")
 portrait = ExtResource("23_6hdf8")
+
+[node name="PauseMenu" parent="." unique_id=2116919453 instance=ExtResource("23_1elyu")]

@@ -95,6 +95,10 @@ static var selected_name: String = ""
 @export var fade_seconds: float = 0.2
 ## How far the arrow slides to the right when you point at Continue (pixels on the 1920 canvas).
 @export var arrow_slide: float = 14.0
+## Shows "Select / Continue" and "Back" with the controller's button names while a controller is in use.
+@export var show_controller_hints: bool = true
+@export var hint_position: Vector2 = Vector2(1255.0, 925.0)
+@export var hint_width: float = 640.0
 
 @export_group("Sounds")
 @export var hover_sound: AudioStream
@@ -195,6 +199,8 @@ var _leaving: bool = false
 var _swap_tw: Tween
 var _arrow_tw: Tween
 var _glow_tw: Tween
+var _nav_block_until_ms: int = 0
+var _hint_label: Label
 
 
 func _ready() -> void:
@@ -336,6 +342,12 @@ func _build() -> void:
 	_continue_group.mouse_entered.connect(_on_continue_hover.bind(true))
 	_continue_group.mouse_exited.connect(_on_continue_hover.bind(false))
 	_continue_group.gui_input.connect(_on_continue_input)
+	_hint_label = _make_label(true)
+	_hint_label.name = "ControllerHint"
+	_stage.add_child(_hint_label)
+	InputHints.bind(_hint_label, "{interact}  Select / Continue        {back}  Back")
+	_hint_label.visible = show_controller_hints and InputHints.using_pad
+	InputHints.device_changed.connect(_on_device_changed)
 	_fade = ColorRect.new()
 	_fade.name = "Fade"
 	_fade.color = Color(0.0, 0.0, 0.0, 1.0)
@@ -348,6 +360,9 @@ func _build() -> void:
 		add_child(p)
 		set(pl[0], p)
 
+func _on_device_changed(using_pad: bool) -> void:
+	if _hint_label != null:
+		_hint_label.visible = show_controller_hints and using_pad
 
 func _initial_index() -> int:
 	if selected_name != "":
@@ -443,6 +458,9 @@ func _layout() -> void:
 	_c_arrow.texture = continue_arrow
 	_c_arrow.size = continue_arrow.get_size() * _k if continue_arrow != null else Vector2.ZERO
 	_c_arrow.position = (continue_arrow_position - continue_hit_rect.position + Vector2(arrow_slide if _continue_hover else 0.0, 0.0)) * _k
+	_style_label(_hint_label, 22.0, 0.0)
+	_hint_label.position = hint_position * _k
+	_hint_label.size = Vector2(hint_width, 34.0) * _k
 	if not entries.is_empty():
 		_fit_entry(entries[_selected])
 
@@ -702,27 +720,37 @@ func _input(event: InputEvent) -> void:
 		_mouse_mode = true
 	elif event is InputEventKey or event is InputEventJoypadButton:
 		_mouse_mode = false
+	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.5:
+		_mouse_mode = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _leaving or entries.is_empty():
 		return
-	if event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up"):
-		var step := 1 if event.is_action_pressed("ui_down") else -1
-		var from := _hover_index if _hover_index >= 0 else _selected          # the first key press moves away from the selected character
+	var down := event.is_action_pressed("ui_down") or event.is_action_pressed("down")
+	var up := event.is_action_pressed("ui_up") or event.is_action_pressed("up")
+	if down or up:
+		get_viewport().set_input_as_handled()
+		# A held stick sends many events: let it step about 4 times a second.
+		var now := Time.get_ticks_msec()
+		if event is InputEventJoypadMotion:
+			if now < _nav_block_until_ms:
+				return
+			_nav_block_until_ms = now + 250
+		var step := 1 if down else -1
+		var from := _hover_index if _hover_index >= 0 else _selected
 		_hover_index = (from + step + entries.size()) % entries.size()
 		_scroll_into_view(_hover_index)
 		_refresh_tiles(true)
 		_play(_hover_player)
-		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_accept"):
+	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
 		var idx := _hover_index if _hover_index >= 0 else _selected
 		if entries[idx].locked or idx != _selected:
 			_choose(idx)
 		else:
 			_confirm()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel"):
+	elif event.is_action_pressed("ui_cancel") or event.is_action_pressed("back"):
 		_go_back()
 		get_viewport().set_input_as_handled()
 
