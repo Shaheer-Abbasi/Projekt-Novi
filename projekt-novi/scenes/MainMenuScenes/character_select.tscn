@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://dexlhdgrprd1v"]
 
+[ext_resource type="Script" path="res://scripts/Audio/music_player.gd" id="999_ost"]
+
 [ext_resource type="Script" uid="uid://bu48u0grykvrf" path="res://scripts/CharacterSelect/character_select_screen.gd" id="1_0sv6v"]
 [ext_resource type="Script" uid="uid://0cxsgvgkrk05" path="res://scripts/CharacterSelect/character_select_entry.gd" id="2_ngn8s"]
 [ext_resource type="Texture2D" uid="uid://b2v67d7ibca84" path="res://assets/CharacterSelect/character_select_atlas.png" id="3_oeiul"]
 [ext_resource type="Texture2D" uid="uid://cy5eq11jdvh0w" path="res://assets/CharacterSelect/character_select_bg.png" id="4_g6t1m"]
-[ext_resource type="AudioStream" uid="uid://bwe6a417dm5gk" path="res://assets/Music/vow.mp3" id="5_ngn8s"]
 [ext_resource type="Resource" uid="uid://d2s6f7bynanqf" path="res://assets/Characters/Reaper/reaper_data.tres" id="10_reaper"]
 [ext_resource type="Texture2D" uid="uid://dcnlutr7i63g3" path="res://assets/Characters/Reaper/reaper_tile.png" id="11_reaper"]
 [ext_resource type="Texture2D" uid="uid://bw7r74mncfn0f" path="res://assets/Characters/Reaper/reaper_illustration.png" id="12_reaper"]
@@ -205,6 +206,9 @@ continue_arrow = SubResource("AtlasTexture_6s5or")
 ability_icon_positions = PackedVector2Array(1220, 427, 1220, 588, 1220, 747)
 ability_text_positions = PackedVector2Array(1372, 471, 1372, 631, 1372, 789)
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=431280542]
-stream = ExtResource("5_ngn8s")
-autoplay = true
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." unique_id=431280542]
+volume_db = -18.0
+bus = &"Music"
+script = ExtResource("999_ost")
+soundtrack_mode = 1
+

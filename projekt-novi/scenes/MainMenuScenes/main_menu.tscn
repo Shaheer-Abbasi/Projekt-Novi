@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://fotc0fmi5yq"]
 
+[ext_resource type="Script" path="res://scripts/Audio/music_player.gd" id="999_ost"]
+
 [ext_resource type="Script" uid="uid://d4ge4g72xfbjg" path="res://scripts/MainMenu_Scrips/main_menu.gd" id="1_l6cm7"]
-[ext_resource type="AudioStream" uid="uid://beeck8r4ihpga" path="res://assets/Music/MenuMusic.mp3" id="2_8ln24"]
 [ext_resource type="Script" uid="uid://cgudegxae1078" path="res://scripts/MainMenu_Scrips/audio_control.gd" id="2_ekxnf"]
 [ext_resource type="Texture2D" uid="uid://bav8jw0doxme6" path="res://assets/Background/IMG_0077.jpg" id="3_460oo"]
 [ext_resource type="Script" uid="uid://cxn34lqrfs0" path="res://scripts/MainMenu_Scrips/fullscreen_control.gd" id="3_bqqt6"]
@@ -71,9 +72,9 @@ logo = ExtResource("23_mgdr3")
 selection_bar = ExtResource("24_4je4s")
 
 [node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=182633827]
-stream = ExtResource("2_8ln24")
-autoplay = true
 bus = &"Music"
+script = ExtResource("999_ost")
+soundtrack_mode = 0
 
 [node name="Background" type="TextureRect" parent="." unique_id=569940631]
 visible = false
