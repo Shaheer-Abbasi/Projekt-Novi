@@ -20,6 +20,7 @@ func _on_level_select_button_pressed() -> void:
 
 func _on_survival_select_button_2_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/MainMenuScenes/character_select.tscn")
+
 func _on_premium_shop_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/MainMenuScenes/premium_shop.tscn")
 

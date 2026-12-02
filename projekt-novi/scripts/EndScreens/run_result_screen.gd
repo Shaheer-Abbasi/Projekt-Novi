@@ -59,20 +59,28 @@ func _ready() -> void:
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.5)
 
 
-## Premium Shop coins from this run, and the new total.
+## Premium Shop coins from this run, and the new total. Sits just above the buttons.
 func _show_coins() -> void:
 	var l := Label.new()
 	l.text = "+%d PREMIUM COINS    (you have %d)" % [RoundStats.run_coins, SaveData.get_coins()]
 	l.add_theme_font_size_override("font_size", 28)
 	l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	l.offset_left = -400.0
-	l.offset_right = 400.0
-	l.offset_top = -130.0
-	l.offset_bottom = -95.0
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(l)
+	_place_coins_label(l)
 
+func _place_coins_label(l: Label) -> void:
+	await get_tree().process_frame            # let the buttons settle into their final positions
+	if not is_instance_valid(l):
+		return
+	var view := get_viewport_rect().size
+	var top := view.y - 80.0                  # fallback if there are no buttons
+	for b in [retry_button, menu_button]:
+		if is_instance_valid(b):
+			top = minf(top, b.global_position.y)
+	l.size = Vector2(800.0, 40.0)
+	l.global_position = Vector2((view.x - l.size.x) * 0.5, top - l.size.y + 4.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
@@ -88,6 +96,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_to_menu()
 
+func _input(event: InputEvent) -> void:
+	if _leaving or Time.get_ticks_msec() - _opened_ms < 700:
+		return
+	var is_pad := event is InputEventJoypadButton or event is InputEventJoypadMotion
+	var focused := get_viewport().gui_get_focus_owner()
+	# A controller is used but nothing is selected: select Retry.
+	if is_pad and focused == null:
+		if event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) < 0.5:
+			return
+		if is_instance_valid(retry_button):
+			retry_button.grab_focus()
+		return
+	# Cross / E presses the selected button.
+	if event.is_action_pressed("interact") and focused is BaseButton \
+			and not (focused as BaseButton).disabled:
+		get_viewport().set_input_as_handled()
+		(focused as BaseButton).pressed.emit()
 
 func _retry() -> void:
 	if _leaving or Time.get_ticks_msec() - _opened_ms < 700:

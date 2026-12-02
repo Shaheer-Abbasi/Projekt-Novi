@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://7ouoh1iuadeg"]
 
-[ext_resource type="Script" path="res://scripts/EndScreens/run_result_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/Background/LevelSelect_BG.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://yivw4kqv1rfc" path="res://scripts/EndScreens/run_result_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bqvkrrsrbahdy" path="res://assets/Background/LevelSelect_BG.png" id="2_bg"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 content_margin_left = 28.0
@@ -37,6 +37,22 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.4, 0.072, 0.14, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.55, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="StyleBoxFlat" id="BtnHover"]
 content_margin_left = 16.0
 content_margin_top = 8.0
@@ -54,28 +70,12 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="BtnFocus"]
-draw_center = false
 content_margin_left = 16.0
 content_margin_top = 8.0
 content_margin_right = 16.0
 content_margin_bottom = 8.0
 bg_color = Color(0.25, 0.045, 0.0875, 0.95)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 0.55, 0.2, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="BtnPressed"]
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-bg_color = Color(0.4, 0.072, 0.14, 1)
+draw_center = false
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -133,13 +133,13 @@ theme_override_constants/separation = 14
 [node name="TitleLabel" type="Label" parent="Center/Box" unique_id=1006]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.18, 0.35, 1)
 theme_override_colors/font_shadow_color = Color(1, 0.18, 0.35, 0.45)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
-theme_override_constants/shadow_outline_size = 18
-theme_override_colors/font_color = Color(1, 0.18, 0.35, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 18
 theme_override_font_sizes/font_size = 96
 text = "DEFEAT"
 horizontal_alignment = 1
@@ -179,7 +179,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "TIME SURVIVED"
-horizontal_alignment = 0
 
 [node name="TimeValue" type="Label" parent="Center/Box/StatsPanel/StatsGrid" unique_id=1012]
 unique_name_in_owner = true
@@ -200,7 +199,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "ENEMIES KILLED"
-horizontal_alignment = 0
 
 [node name="KillsValue" type="Label" parent="Center/Box/StatsPanel/StatsGrid" unique_id=1014]
 unique_name_in_owner = true
@@ -221,7 +219,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "CREDITS EARNED"
-horizontal_alignment = 0
 
 [node name="CreditsValue" type="Label" parent="Center/Box/StatsPanel/StatsGrid" unique_id=1016]
 unique_name_in_owner = true
@@ -242,7 +239,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "LEVEL REACHED"
-horizontal_alignment = 0
 
 [node name="LevelValue" type="Label" parent="Center/Box/StatsPanel/StatsGrid" unique_id=1018]
 unique_name_in_owner = true
@@ -263,7 +259,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "BOSS DEFEATED"
-horizontal_alignment = 0
 
 [node name="BossValue" type="Label" parent="Center/Box/StatsPanel/StatsGrid" unique_id=1020]
 unique_name_in_owner = true
@@ -294,9 +289,9 @@ theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
 theme_override_styles/hover = SubResource("BtnHover")
 theme_override_styles/focus = SubResource("BtnFocus")
-theme_override_styles/pressed = SubResource("BtnPressed")
 text = "Retry"
 
 [node name="MenuButton" type="Button" parent="Center/Box/Buttons" unique_id=1024]
@@ -308,9 +303,9 @@ theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
 theme_override_styles/hover = SubResource("BtnHover")
 theme_override_styles/focus = SubResource("BtnFocus")
-theme_override_styles/pressed = SubResource("BtnPressed")
 text = "Main Menu"
 
 [node name="HintLabel" type="Label" parent="Center/Box" unique_id=1025]
@@ -320,5 +315,4 @@ theme_override_colors/font_color = Color(0.62, 0.66, 0.74, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 16
-text = ""
 horizontal_alignment = 1

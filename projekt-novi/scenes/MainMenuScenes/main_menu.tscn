@@ -163,19 +163,7 @@ text = "Options"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="survival-Select_button2" type="TextureButton" parent="LevelSelect" unique_id=1691831045]
-z_index = 2
-layout_mode = 0
-offset_left = -325.26926
-offset_top = -1.0
-offset_right = 474.73074
-offset_bottom = 74.0
-scale = Vector2(0.6438726, 0.6438726)
-texture_normal = ExtResource("18_mgdr3")
-texture_pressed = ExtResource("19_4je4s")
-texture_hover = ExtResource("19_4je4s")
-
-[node name="Level-Select_button" type="TextureButton" parent="LevelSelect" unique_id=148709334]
+[node name="Level-Select_button" type="TextureButton" parent="LevelSelect" unique_id=1020351553]
 z_index = 2
 layout_mode = 0
 offset_left = -361.2693
@@ -187,6 +175,18 @@ offset_transform_enabled = true
 texture_normal = ExtResource("13_kyccw")
 texture_pressed = ExtResource("14_jj6og")
 texture_hover = ExtResource("15_rer4v")
+
+[node name="survival-Select_button2" type="TextureButton" parent="LevelSelect" unique_id=1691831045]
+z_index = 2
+layout_mode = 0
+offset_left = -325.26926
+offset_top = -1.0
+offset_right = 474.73074
+offset_bottom = 74.0
+scale = Vector2(0.6438726, 0.6438726)
+texture_normal = ExtResource("18_mgdr3")
+texture_pressed = ExtResource("19_4je4s")
+texture_hover = ExtResource("19_4je4s")
 
 [node name="Back_button" type="Button" parent="LevelSelect" unique_id=935750994]
 z_index = 2
@@ -210,6 +210,7 @@ flat = true
 position = Vector2(-267.2693, -32)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("21_rdmhx")
+
 [node name="PremiumShop_button" type="Button" parent="." unique_id=1782922405]
 layout_mode = 0
 offset_left = 1040.0
@@ -394,8 +395,8 @@ script = ExtResource("20_rer4v")
 [connection signal="pressed" from="MainButtons/Level-Select_button" to="." method="_on_level_select_button_pressed"]
 [connection signal="pressed" from="MainButtons/Option_button" to="." method="_on_option_button_pressed"]
 [connection signal="pressed" from="MainButtons/Exit_button" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="LevelSelect/survival-Select_button2" to="." method="_on_survival_select_button_2_pressed"]
 [connection signal="pressed" from="LevelSelect/Level-Select_button" to="." method="_on_level_select_button_pressed"]
+[connection signal="pressed" from="LevelSelect/survival-Select_button2" to="." method="_on_survival_select_button_2_pressed"]
 [connection signal="pressed" from="LevelSelect/Back_button" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="PremiumShop_button" to="." method="_on_premium_shop_button_pressed"]
 [connection signal="pressed" from="Options Panel/Back_button" to="." method="_on_back_button_pressed"]
