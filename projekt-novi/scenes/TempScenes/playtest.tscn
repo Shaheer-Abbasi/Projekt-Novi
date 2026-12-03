@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://byh4m73ybaqsu"]
 
+[ext_resource type="Script" path="res://scripts/Audio/music_player.gd" id="999_ost"]
+
 [ext_resource type="Script" uid="uid://bxcaorkai7w7h" path="res://scripts/Temp_Scripts/playtest.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bd740f8hrlroe" path="res://scenes/TempScenes/playtest_player.tscn" id="2"]
 [ext_resource type="Texture2D" uid="uid://bg1dmaj8d2ujh" path="res://assets/Maps/CorpoHQ/Arasaka_1.png" id="2_b56qm"]
@@ -8,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://dd2ujpgqjexxb" path="res://scenes/TempScenes/playtest_hud.tscn" id="3_othej"]
 [ext_resource type="Script" uid="uid://djjyfgq6txhds" path="res://scripts/Temp_Scripts/ultimate_cutscene.gd" id="4"]
 [ext_resource type="Texture2D" uid="uid://ccoanp0et3omm" path="res://assets/Maps/CorpoHQ/Arasaka_2.png" id="4_xjs12"]
-[ext_resource type="AudioStream" uid="uid://pk1uiu3e6tjq" path="res://assets/Music/The Rebel Path.mp3" id="5_othej"]
 [ext_resource type="AudioStream" uid="uid://kvyayo73a2w0" path="res://assets/Music/swordslash.mp3" id="6_3ob4o"]
 [ext_resource type="Script" uid="uid://d0168il77yx0e" path="res://scripts/Temp_Scripts/AbilityFanBurst.gd" id="6_k5umx"]
 [ext_resource type="Script" uid="uid://c1f4e37o2sy4n" path="res://scripts/Temp_Scripts/AbilityShockwave.gd" id="7_tjmnq"]
@@ -136,11 +137,10 @@ libraries/ = SubResource("AnimationLibrary_6v0qe")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=904793622]
 process_mode = 3
-stream = ExtResource("5_othej")
 volume_db = -20.07
-pitch_scale = 0.65
-autoplay = true
-parameters/looping = true
+bus = &"Music"
+script = ExtResource("999_ost")
+soundtrack_mode = 2
 
 [node name="PerfectDodge" type="Node" parent="." unique_id=903388530]
 script = ExtResource("19_7svwx")

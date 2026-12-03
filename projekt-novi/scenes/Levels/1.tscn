@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://dg6d8qomft726"]
 
+[ext_resource type="Script" path="res://scripts/Audio/music_player.gd" id="999_ost"]
+
 [ext_resource type="Script" uid="uid://bxcaorkai7w7h" path="res://scripts/Temp_Scripts/playtest.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bd740f8hrlroe" path="res://scenes/TempScenes/playtest_player.tscn" id="2"]
 [ext_resource type="TileSet" uid="uid://04tt7kmtaod4" path="res://assets/Tiles/level1_tileset.tres" id="2_8n2eb"]
@@ -7,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://b3ao6cib01j48" path="res://assets/Tiles/novi-floor-logo.png" id="3_jpdoe"]
 [ext_resource type="PackedScene" uid="uid://dd2ujpgqjexxb" path="res://scenes/TempScenes/playtest_hud.tscn" id="3_othej"]
 [ext_resource type="Script" uid="uid://djjyfgq6txhds" path="res://scripts/Temp_Scripts/ultimate_cutscene.gd" id="4"]
-[ext_resource type="AudioStream" uid="uid://pk1uiu3e6tjq" path="res://assets/Music/The Rebel Path.mp3" id="5_othej"]
 [ext_resource type="AudioStream" uid="uid://kvyayo73a2w0" path="res://assets/Music/swordslash.mp3" id="6_3ob4o"]
 [ext_resource type="Script" uid="uid://d0168il77yx0e" path="res://scripts/Temp_Scripts/AbilityFanBurst.gd" id="6_k5umx"]
 [ext_resource type="Script" uid="uid://c1f4e37o2sy4n" path="res://scripts/Temp_Scripts/AbilityShockwave.gd" id="7_tjmnq"]
@@ -140,12 +141,10 @@ libraries/ = SubResource("AnimationLibrary_6v0qe")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=904793622]
 process_mode = 3
-stream = ExtResource("5_othej")
 volume_db = -20.07
-pitch_scale = 0.65
-autoplay = true
 bus = &"Music"
-parameters/looping = true
+script = ExtResource("999_ost")
+soundtrack_mode = 2
 
 [node name="Cyberdoc" parent="." unique_id=1404802358 instance=ExtResource("18_1g8ht")]
 position = Vector2(665, -147)

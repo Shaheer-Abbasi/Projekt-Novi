@@ -221,6 +221,7 @@ func _ready() -> void:
 		_scroll = float(_scroll_target)
 		selected_character = entries[_selected].character_data
 		selected_name = entries[_selected].display_name
+		$AudioStreamPlayer2D.play_character(selected_name)
 		_fill_entry(entries[_selected])
 	_layout()
 	_refresh_tiles(false)
@@ -622,6 +623,7 @@ func _choose(i: int) -> void:
 	_selected = i
 	selected_character = entries[i].character_data
 	selected_name = entries[i].display_name
+	$AudioStreamPlayer2D.play_character(selected_name)
 	_refresh_tiles(true)
 	_swap_to(entries[i])
 	_play(_select_player)

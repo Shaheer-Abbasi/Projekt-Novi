@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://c6gbjld070rui"]
 
+[ext_resource type="Script" path="res://scripts/Audio/music_player.gd" id="999_ost"]
+
 [ext_resource type="Script" uid="uid://bxcaorkai7w7h" path="res://scripts/Temp_Scripts/playtest.gd" id="1_1elyu"]
 [ext_resource type="TileSet" uid="uid://04tt7kmtaod4" path="res://assets/Tiles/level1_tileset.tres" id="2_6dvrl"]
 [ext_resource type="Texture2D" uid="uid://b3ao6cib01j48" path="res://assets/Tiles/novi-floor-logo.png" id="3_1elyu"]
@@ -16,7 +18,6 @@
 [ext_resource type="Script" uid="uid://djjyfgq6txhds" path="res://scripts/Temp_Scripts/ultimate_cutscene.gd" id="15_tu7v6"]
 [ext_resource type="Texture2D" uid="uid://c3p7iskri0cd5" path="res://assets/Characters/Vow/Vow_Illustration.png" id="16_p1ctq"]
 [ext_resource type="AudioStream" uid="uid://bgx4qr51i6eb4" path="res://assets/Music/Vow_Ult_quote.mp3" id="17_g2kdl"]
-[ext_resource type="AudioStream" uid="uid://pk1uiu3e6tjq" path="res://assets/Music/The Rebel Path.mp3" id="18_pghgj"]
 [ext_resource type="Script" uid="uid://onvnf788vnld" path="res://scripts/StoryScripts/perfect_dodge.gd" id="19_8112o"]
 [ext_resource type="AudioStream" uid="uid://chop5426xds7l" path="res://assets/Music/dodge_sfx.wav" id="20_yr4vm"]
 [ext_resource type="Script" uid="uid://ce7l08pu0qrwg" path="res://scripts/StoryScripts/round_intro.gd" id="21_jf1ie"]
@@ -145,11 +146,10 @@ libraries/ = SubResource("AnimationLibrary_6v0qe")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=904793622]
 process_mode = 3
-stream = ExtResource("18_pghgj")
 volume_db = -20.07
-pitch_scale = 0.65
-autoplay = true
-parameters/looping = true
+bus = &"Music"
+script = ExtResource("999_ost")
+soundtrack_mode = 2
 
 [node name="PerfectDodge" type="Node" parent="." unique_id=903388530]
 script = ExtResource("19_8112o")

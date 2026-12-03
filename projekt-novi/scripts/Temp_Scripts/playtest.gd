@@ -70,6 +70,7 @@ func _ready() -> void:
 	var placed_boss := get_tree().get_first_node_in_group("boss") as BossNPC
 	if placed_boss != null:
 		hud.show_boss(placed_boss)
+		_play_boss_music()
 		placed_boss.died.connect(_on_boss_died)   # a boss placed in the level also ends the run in victory
 	queue_redraw()
 
@@ -225,6 +226,7 @@ func _start_boss_phase() -> void:
 		arena_rect.position + Vector2(100, 100), arena_rect.end - Vector2(100, 100))
 	boss.died.connect(_on_boss_died)
 	hud.show_boss(boss)
+	_play_boss_music()
 
 
 const VICTORY_SCREEN := "res://scenes/EndScreens/victory_screen.tscn"
@@ -267,3 +269,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			XpManager.add_xp(XpManager.xp_to_next - XpManager.current_xp)
 		elif event.keycode == KEY_F1 and state == RoundState.PLAYING and boss_phase_enabled:
 			time_left = 0.0
+
+
+func _play_boss_music() -> void:
+	var music := get_node_or_null("AudioStreamPlayer")
+	if music != null and music.has_method("play_boss"):
+		music.call("play_boss")

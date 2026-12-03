@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bcm30cf345orm"]
 
+[ext_resource type="Script" path="res://scripts/Audio/music_player.gd" id="999_ost"]
+
 [ext_resource type="Script" uid="uid://c06vyog004ceh" path="res://scripts/StoryScripts/story_level.gd" id="1_vqh77"]
 [ext_resource type="PackedScene" uid="uid://fotc0fmi5yq" path="res://scenes/MainMenuScenes/main_menu.tscn" id="2_4h14o"]
 [ext_resource type="Texture2D" uid="uid://c6qaykjveosqt" path="res://assets/Background/ProjektNoVI_Logo_New.png" id="3_4h14o"]
@@ -16,7 +18,6 @@
 [ext_resource type="Script" uid="uid://onvnf788vnld" path="res://scripts/StoryScripts/perfect_dodge.gd" id="11_2p6y3"]
 [ext_resource type="Texture2D" uid="uid://cfvmj43vxfkjr" path="res://art/WallTile.png" id="11_eee5h"]
 [ext_resource type="AudioStream" uid="uid://chop5426xds7l" path="res://assets/Music/dodge_sfx.wav" id="12_8qoeh"]
-[ext_resource type="AudioStream" uid="uid://b128uw30h4wdm" path="res://assets/Music/Wushu Dolls (Cyberpunk 2077 Soundtrack).mp3" id="15_7uoqk"]
 [ext_resource type="PackedScene" uid="uid://chrq4wersv0vs" path="res://scenes/TempScenes/pause_menu.tscn" id="16_4h14o"]
 
 [sub_resource type="Resource" id="Resource_7uoqk"]
@@ -1645,11 +1646,10 @@ texture = SubResource("ImageTexture_y7hn2")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=352272392]
 process_mode = 3
-stream = ExtResource("15_7uoqk")
 volume_db = -25.0
-autoplay = true
 bus = &"Music"
-parameters/looping = true
+script = ExtResource("999_ost")
+soundtrack_mode = 2
 
 [node name="PauseMenu" parent="." unique_id=2116919453 instance=ExtResource("16_4h14o")]
 layer = 100
